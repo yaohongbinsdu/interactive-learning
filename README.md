@@ -44,68 +44,55 @@ Instead of summarizing the material in author order, it helps reorganize the lea
 
 ## Install into a project
 
-This package includes a CLI that copies the skill into a project-scoped skill directory.
+Install this skill by cloning the repository into your project's skill directory.
 
-### Use `npx`
-
-```bash
-npx @yaohongbinsdu/interactive-learning add
-```
-
-This installs the skill into the current directory under:
+The target location should be:
 
 ```text
 .agents/skills/interactive-learning
 ```
 
-### Install into a specific target directory
+### Clone directly into `.agents/skills`
 
-```bash
-npx @yaohongbinsdu/interactive-learning add /path/to/project
-```
-
-On Windows, for example:
+If `.agents/skills` already exists, run:
 
 ```powershell
-npx @yaohongbinsdu/interactive-learning add D:\code\read
+git clone https://github.com/yaohongbinsdu/interactive-learning.git .agents/skills/interactive-learning
 ```
 
-## Local development
+### Clone into a specific project directory
 
-Run the CLI locally from the repository root:
+For example, on Windows:
 
 ```powershell
-node .\bin\add.js add
+git clone https://github.com/yaohongbinsdu/interactive-learning.git D:\code\read\.agents\skills\interactive-learning
 ```
 
-Or install into a specific directory:
+### If the parent directories do not exist yet
+
+Create the parent directory first, then clone:
 
 ```powershell
-node .\bin\add.js add D:\code\read
+mkdir .agents\skills
+git clone https://github.com/yaohongbinsdu/interactive-learning.git .agents/skills/interactive-learning
 ```
 
-## Publish to npm
+## Update the skill later
 
-Before publishing, make sure:
-
-- you are logged into npm
-- the package name is available
-- the npm scope belongs to you or your organization
-
-Then publish with:
+If you already cloned the skill, update it with:
 
 ```powershell
-npm publish --access public
+git -C .agents/skills/interactive-learning pull
 ```
 
-After publishing, users can install with:
+Or with an absolute path:
 
-```bash
-npx @yaohongbinsdu/interactive-learning add
+```powershell
+git -C D:\code\read\.agents\skills\interactive-learning pull
 ```
 
 ## Notes
 
-- The CLI currently copies `SKILL.md`, `references/`, and `scripts/` into the target project.
-- This repository is structured as a standalone distributable skill package.
-- If your environment uses project-scoped skills, this package installs into `.agents/skills/interactive-learning`.
+- This repository is intended to be used as a standalone skill repository.
+- If your environment uses project-scoped skills, clone this repository into `.agents/skills/interactive-learning`.
+- The core skill files are `SKILL.md`, `references/`, and `scripts/`.
