@@ -1,0 +1,19 @@
+{
+  "name": "@yaohongbinsdu/interactive-learning",
+  "version": "0.1.0",
+  "description": "Interactive learning skill with CLI installer",
+  "license": "MIT",
+  "type": "commonjs",
+  "bin": {
+    "interactive-learning": "bin/add.js"
+  },
+  "files": [
+    "bin",
+    "SKILL.md",
+    "references",
+    "scripts"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}
