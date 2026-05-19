@@ -16,9 +16,6 @@ It is designed for cases where the learner does not just want a summary, but ins
 interactive-learning/
 ├─ SKILL.md
 ├─ README.md
-├─ package.json
-├─ bin/
-│  └─ add.js
 ├─ references/
 │  ├─ diagnostic_questions.md
 │  ├─ skeleton_schema.md
